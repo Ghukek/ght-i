@@ -44,7 +44,8 @@ const posMap = {
   'RefPro': 'reflexive pronoun', 
   'Heb': 'Hebrew word',
   'Aram': 'Aramaic word',
-  '#': 'numeral'
+  '#': 'numeral',
+  'Punct': 'punctuation'
 };
 
 const greekToLatin = {
@@ -383,6 +384,142 @@ function loadBaseJson() {
   });
 }
 
+let extraBookManifest = [];
+
+async function loadExtraBookManifest() {
+  const response = await fetch("extras/manifest.json");
+
+  if (!response.ok) {
+    throw new Error("Failed to load extras/manifest.json");
+  }
+
+  extraBookManifest = await response.json();
+
+  const select = document.getElementById("extraBookSelect");
+
+  for (const book of extraBookManifest) {
+    const option = document.createElement("option");
+    option.value = book.id;
+    option.textContent = book.name;
+    select.appendChild(option);
+  }
+}
+
+let extendedLookupsLoaded =
+  new URLSearchParams(window.location.search).get("db") === "basex";
+
+async function loadExtraBook(filename, bookName, abbreviation) {
+  if (bookNames.includes(bookName)) {
+    throw new Error(`Book already loaded: ${bookName}`);
+  }
+
+  if (!extendedLookupsLoaded) {
+    const response = await fetch("lookupsex.json");
+    if (!response.ok) {
+      throw new Error("Failed to load lookupsex.json");
+    }
+
+    lookupdb = await response.json();
+    extendedLookupsLoaded = true;
+  }
+
+  const lookupFilename = filename.replace(/\.json$/, "-lookups.json");
+
+  const [bookResponse, lookupResponse] = await Promise.all([
+    fetch(`extras/${filename}`),
+    fetch(`extras/${lookupFilename}`)
+  ]);
+
+  if (!bookResponse.ok || !lookupResponse.ok) {
+    throw new Error(`Failed to load extra book: ${filename}`);
+  }
+
+  const [bookJson, extraLookups] = await Promise.all([
+    bookResponse.json(),
+    lookupResponse.json()
+  ]);
+
+  if (!Array.isArray(bookJson) || bookJson.length !== 1) {
+    throw new Error("Expected exactly one book in the extra JSON file.");
+  }
+
+  if (!Array.isArray(extraLookups) || !Array.isArray(extraLookups[0])) {
+    throw new Error("Invalid extra lookup file.");
+  }
+
+  const extraBook = structuredClone(bookJson[0]);
+  const lookupStart = lookupdb.length;
+  const idMap = new Map();
+
+  for (let i = 1; i < extraLookups.length; i++) {
+    idMap.set(`A${i}`, lookupStart + i - 1);
+  }
+
+  for (const chapter of extraBook) {
+    for (const verse of chapter) {
+      for (const word of verse) {
+        if (typeof word[0] === "string" && /^A\d+$/.test(word[0])) {
+          if (!idMap.has(word[0])) {
+            throw new Error(`Missing lookup entry for ${word[0]}`);
+          }
+          word[0] = idMap.get(word[0]);
+        }
+      }
+    }
+  }
+
+  lookupdb.push(...extraLookups.slice(1));
+  baseData.push(extraBook);
+  bookNames.push(bookName);
+  bookAbb.push(abbreviation);
+
+  ["Start", "End"].forEach(prefix => buildBookList(prefix));
+  populateBookDropdowns();
+
+  console.log(`Loaded ${bookName} with ${extraLookups.length - 1} extra lookup entries.`);
+}
+
+async function loadSelectedExtraBook() {
+  const select = document.getElementById("extraBookSelect");
+  const selected = select.value;
+
+  if (!selected) return;
+
+  const book = extraBookManifest.find(book => book.id === selected);
+
+  if (!book) return;
+  
+  togglePopup("displayPopup");
+
+  modalText.innerHTML =
+    "This non-canonical book/creed is translated by Nathan \"Ghukek\" Wiebe and is not produced by or endorsed by Garth Wiebe of the GHT.";
+
+  translationModal.style.display = "block";
+
+  const acknowledged = await new Promise(resolve => {
+    ackButton.onclick = () => {
+      translationModal.style.display = "none";
+      resolve(true);
+    };
+
+    nackButton.onclick = () => {
+      translationModal.style.display = "none";
+      resolve(false);
+    };
+  });
+
+  if (!acknowledged) return;
+
+  try {
+    await loadExtraBook(book.filename, book.name, book.abbreviation);
+  } catch (error) {
+    console.error(error);
+    alert(`Failed to load ${book.name}: ${error.message}`);
+  } finally {
+    select.value = "";
+  }
+}
+
 function initAfterLoadBaseJson() {
   initializeSelections();
   autoGapInputWidth(elements.gapInput);
@@ -391,6 +528,9 @@ function initAfterLoadBaseJson() {
   setFontSize();
   setMode("init");
   toggleLink("none");
+  loadExtraBookManifest().catch(error => {
+    console.error("Error loading extra-book manifest:", error);
+  });
 }
 
 function getCount() {

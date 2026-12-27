@@ -1,0 +1,14 @@
+[
+  {
+    "id": "nicene",
+    "filename": "nicene.json",
+    "name": "Nicene Creed",
+    "abbreviation": "Nicene"
+  },
+  {
+    "id": "didache",
+    "filename": "didache.json",
+    "name": "Didache",
+    "abbreviation": "Did"
+  }
+]

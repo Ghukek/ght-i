@@ -122,6 +122,12 @@
     <!-- <button class="buttonInDropdown" onclick="saveSettings()">Save Display Settings</button><br> -->
     <!-- <button class="buttonInDropdown" onclick="resetSettings(null, true)">Reset Current Panel</button><br> -->
     <label title="When checked, Nathan's work in progress translation from the Greek Old Testament will be included."><input type="checkbox" id="otSelect" autocomplete="off"> Nathan's Greek OT</label><br>
+    <div id="extraBooksMenu">
+      <label for="extraBookSelect">Extra Books:</label>
+      <select id="extraBookSelect" autocomplete="off" onchange="loadSelectedExtraBook()">
+        <option value="">Select a book…</option>
+      </select>
+    </div>
     <button class="buttonInDropdown" onclick="dumpAllSettings()">Reset ALL Settings</button>
   </div>
   <div id="searchPopup" class="popup menu-popup">
@@ -318,6 +324,7 @@
       <h3>Recent Changes:</h3>
       <ul>
         <li>3 Nov 26: Implemented new extended-Strong's schema derived from Charles VanDerpool's ABP AP-Strong's schema, see the information below.</li>
+        <li>27 Dec 26: Added the ability to open non-canonical books in the hyper-literal style.</li>
       </ul>
       <h3>Reference Selection:</h3>
       <p>Select your start or end book, chapter, and verse from "Start Ref" and "End Ref". </p>
@@ -409,13 +416,15 @@
       <ul>
         <li>G376 αναπηρος is spelled αναπειρος. The GHT decides that this is a different word derived from a different verbal root, so this is assigned 100376.</li>
         <li>G1357 διορθωσις consists of two different words. Elsewhere, Strong lists -σις and -μα words as separate strong's numbers, so διορθωμα gets 101357.</li>
-        <li>G3610 οικετης is a basic concrete noun and differs from οικετεια, which is using the -ια suffix. The latter gets 103610</li>
+        <li>G3610 οικετης is a member of the household, created from the οικ verbal root plus the agent suffix -της. By contrast, οικετειας is the household itself, created using the -ια suffix. It therefore gets 103610</li>
         <li>G4332 προσκαρτερεω is a different word from the manuscript variant παρεδρευοντες, which gets 103917.</li>
         <li>G2397 ιδου is merged into G1492 ειδω, respecting that what Strong called an interjection is really just an imperative verb. Note that this merge is also done by other sources.</li>
         <li>G4225 που is merged into G4226 που since, while the interrogative adverb is sometimes used in ways that would be interpreted by the English mind as not interrogative, π- is fundamentally an interrogative prefix.</li>
         <li>G197 ακριβεστερον is merged into G199 ακριβως as other sources do due to the fact that Strong's modus operandi is to include the comparative form as part of the same Strong's number.</li>
         <li>G848 εαυτου is merged into G846 αυτος. While the personal pronoun is sometimes used in ways where the English mind would interpret it as reflexive, it is not inherently reflexive and these words do not have the reflexive ε- prefix. The reflexive prounouns are G1438 εαυτου, G4572 σεαυτου, and G1683, εμαυτου.</li>
-        <li>[Additional cases under review.]</li>
+        <li>G643 αποσκευαζω is a different word from the manuscript variant επισκευασαμενοι, which gets 100643</li>
+        <li>G1081 γεννημα is a different word from the manuscript variant γενημα, the distinction being between γενναω, to beget, and γινομαι, to become. γενημα thus gets 101081</li>
+        <li>G2624 κατακληροδοτεω is a different word from the manuscript variant κατακληρονομεω, which gets 102624</li>
       </ul>
       <h3>Contributors:</h3>
       <ul>
