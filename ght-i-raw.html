@@ -33,9 +33,9 @@
         <button title="Show help about using the page" id="helpButton" onclick="toggleHelpPopup('helpPopup','helpButton')">Help</button>
         <button title="Abbreviated info from source introduction." id="readmeButton" onclick="toggleHelpPopup('readmePopup','readmeButton')">Read Me</button>
         <a href="https://www.wiebefamily.org/GHT.htm" target="_blank" rel="noopener noreferrer">GHT Source</a> <!-- &nbsp;(<b id="percentage">0%</b>&nbsp;translated) -->
-        <br>Data last updated: <b style="color: rgb(124, 0, 0)"></i><i id="data_last_updated"></i></b><i> (your local time)</i>
-        <br>Tool last updated: <b style="color: rgb(124, 0, 0)"></i><i id="tool_last_updated"></i></b><i> (your local time)</i>
-        <b id="alpha" style="display:none; color:#ff520e">ALERT: This development version may be unstable! <a href="ght-i.html">Go to stable version.</a></b>
+        <br>Data last updated: <b><i id="data_last_updated"></i></b><i> (your local time)</i>
+        <br>Tool last updated: <b><i id="tool_last_updated"></i></b><i> (your local time)</i>
+        <b id="alpha" style="display:none;">ALERT: This development version may be unstable! <a href="ght-i.html">Go to stable version.</a></b>
       </div>
       <div class="collapse-bar-horizontal" onclick="toggleHeader(event)" title="Collapse / Expand header"></div>
     </div>
@@ -70,6 +70,7 @@
     <label title="Search for alternatives. WARNING: Data will load slower when this is checked."><input type="checkbox" id="altSearch" data-id autocomplete="off"> Show Alternates (in pop-up)</label><br>
     <label title="Please don't use this for long."><input type="checkbox" id="translitGreek" autocomplete="off"> Transliterate (in pop-up)</label><br>
     <label title="ALLCAPSMODE"><input type="checkbox" id="uncialGreek" data-id autocomplete="off"> Majuscule Mode</label><br>
+    <label><input type="checkbox" id="darkMode" data-id global-setting autocomplete="off"> Dark Mode</label><br>
     <label title="Select how many search results or verses to show at a time." for="searchSize">Max Results:</label>
     <input id="searchSize" type="number" value="100" min="1" step="1" style="width: 45px;" data-id autocomplete="off"><br>
     <span title="Font size adjustment." class="head-group3">
@@ -325,6 +326,7 @@
       <ul>
         <li>3 Nov 26: Implemented new extended-Strong's schema derived from Charles VanDerpool's ABP AP-Strong's schema, see the information below.</li>
         <li>27 Dec 26: Added the ability to open non-canonical books in the hyper-literal style.</li>
+        <li>31 Dec 26: Added dark mode.</li>
       </ul>
       <h3>Reference Selection:</h3>
       <p>Select your start or end book, chapter, and verse from "Start Ref" and "End Ref". </p>
@@ -422,15 +424,19 @@
         <li>G4225 που is merged into G4226 που since, while the interrogative adverb is sometimes used in ways that would be interpreted by the English mind as not interrogative, π- is fundamentally an interrogative prefix.</li>
         <li>G197 ακριβεστερον is merged into G199 ακριβως as other sources do due to the fact that Strong's modus operandi is to include the comparative form as part of the same Strong's number.</li>
         <li>G848 εαυτου is merged into G846 αυτος. While the personal pronoun is sometimes used in ways where the English mind would interpret it as reflexive, it is not inherently reflexive and these words do not have the reflexive ε- prefix. The reflexive prounouns are G1438 εαυτου, G4572 σεαυτου, and G1683, εμαυτου.</li>
-        <li>G643 αποσκευαζω is a different word from the manuscript variant επισκευασαμενοι, which gets 100643</li>
-        <li>G1081 γεννημα is a different word from the manuscript variant γενημα, the distinction being between γενναω, to beget, and γινομαι, to become. γενημα thus gets 101081</li>
-        <li>G2624 κατακληροδοτεω is a different word from the manuscript variant κατακληρονομεω, which gets 102624</li>
+        <li>G643 αποσκευαζω is a different word from the manuscript variant επισκευασαμενοι, which gets 100643.</li>
+        <li>G1081 γεννημα is a different word from the manuscript variant γενημα, the distinction being between γενναω, to beget, and γινομαι, to become. γενημα thus gets 101081.</li>
+        <li>G2624 κατακληροδοτεω is a different word from the manuscript variant κατακληρονομεω, which gets 102624.</li>
+        <li>G5179 τυπος is a different word from the manuscript variant τυπικως, which gets 105179.</li>
+        <li>G5228 υπερ is the basic preposition. υπερλιαν is a compound word with λιαν and thus gets separated into 105228.</li>
+        <li>G4833 is listed as συμμορφοω, but a manuscript variant uses the -ιζ morpheme, thus συμμορφιζομενος is given 104833.</li>
+        <li>G1306 διαυγαζω is a verb form derived from διαυγης, thus the latter gets 101306.</li>
       </ul>
       <h3>Contributors:</h3>
       <ul>
         <li>Garth Wiebe: Intense user-testing revealing countless bugs and small suggestions during development sprints.</li>
         <li>Ben Holt: Suggestion for arrow key support. Discussion prompting typeface selection, word padding slider, and word border selection. Suggestion for auto-save display settings. Other contributions that I didn't keep track of.</li>
-        <li>Paul Johnson: Reminder for multi-panel mode, suggestion for scroll link. Suggestion for search limiting.</li>
+        <li>Paul Johnson: Reminder for multi-panel mode, suggestion for scroll link. Suggestion for search limiting. Push for dark mode.</li>
         <li>Parth Sahay: Implementation of alternate translation abbreviation marker. First draft of search limiting.</li>
       </ul>
       <h3>Expanded Change Log:</h3>

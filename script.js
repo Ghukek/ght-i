@@ -577,6 +577,14 @@ const elements = {};
 document.querySelectorAll("[data-id]").forEach(el => {
   elements[el.id] = el;
 });
+
+function applyDarkMode() {
+  document.documentElement.classList.toggle(
+    "dark-mode",
+    elements.darkMode.checked
+  );
+}
+
 let lastChanged = null; // Track which selection was last changed (start or end) to use when auto-adjusting selections
 const onOptionsChange = () => {
   saveSettings();
@@ -1154,6 +1162,12 @@ function setupEventListeners() {
     elements[id].addEventListener("change", onOptionsChange);
   });
 
+
+  elements.darkMode.addEventListener("change", () => {
+    applyDarkMode();
+    saveSettings();
+  });
+
   // For checkboxes or inputs that trigger searchVerses
   [
     "centerRange", "exactMatch", "ordered", "adjacent", "normalized","expandMorph"
@@ -1646,6 +1660,8 @@ function initializeSelections(userInit = false) {
     }
   }
 
+  applyDarkMode();
+
   if (range?.gapInput > 0) {
     safeSetGap(range.gapInput);
   } else if (settings?.gapInput != null) {
@@ -2051,7 +2067,7 @@ function processUnderscoreWord(eng, grk, lookupUnderscore) {
 function processFormatting(input) {
   if (debugModeExtra) console.log("processFormatting()");
   if (currentPanelId === 2) return input;
-  const reducedStyle = 'font-size: var(--font-size-reduced); color: rgb(50, 100, 50);';
+  const reducedStyle = 'font-size: var(--font-size-reduced); color: var(--font-color-subtext);';
 
   function smallText(str) {
     return `<span class="formatted-chunk subtext">${str}</span>`;

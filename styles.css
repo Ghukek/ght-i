@@ -1,6 +1,8 @@
 /* GHT Study Tool by Nathan P. Wiebe. CSS content. Granted to the Public Domain. */
 
 :root {
+  color-scheme: light;
+
   --font-family: "Times New Roman", serif;
   --font-size: 16px;
   --font-size-reduced: 12px;
@@ -23,7 +25,57 @@
   --panel-height: auto;
   --hover-overlay: rgba(160, 130, 90, 0.20);
   --highlight-overlay: rgba(160, 130, 90, 0.20);
+  --font-color-greek: rgb(124, 0, 0);
+  --font-color-eng: rgb(0, 75, 0);
+  --font-color-comparison: #1b0e07;
+  --font-color-roots: rgb(160, 0, 0);
+  --font-color-subtext: rgb(60, 70, 60);
+  --font-color-bsb: rgb(0, 0, 220);
+  --font-color-msb: rgb(180, 0, 0);
+  --font-color-pcode: #4B2E1D;
+  --font-color-alert: #C94716;
+  --control-bg: #eae4d4;
+  --control-hover: #ddd6c4;
+  --control-border: #d0c6b4;
+  --control-text: #000000;
+  --control-accent: #885334;
+  --font-color-ot-label: rgb(75, 75, 0);
+  --popup-border: #666666;
 }
+
+
+html.dark-mode {
+  color-scheme: dark;
+
+  --lightest-tan: #20272B;
+  --very-light-tan: #303A3D;
+  --tint-1: #343E41;
+  --tint-2: #303A3D;
+  --tint-3: #414C4E;
+  --hover-highlight: #4B5859;
+  --darker-tan: #293236;
+  --even-darker-tan: #343E41;
+  --brown: #586467;
+  --hover-overlay: rgba(220, 230, 232, 0.08);
+  --highlight-overlay: rgba(220, 230, 232, 0.14);
+  --font-color-greek: #E5B6A8;
+  --font-color-eng: #A9D0AE;
+  --font-color-comparison: #E8E1D2;
+  --font-color-roots: #D9A0A0;
+  --font-color-subtext: #d5d8d2;
+  --font-color-bsb: #8DBBFF;
+  --font-color-msb: #F0A09A;
+  --font-color-pcode: #A0AFB1;
+  --font-color-alert: #FFA477;
+  --control-bg: #343E41;
+  --control-hover: #414C4E;
+  --control-border: #586467;
+  --control-text: #E8E1D2;
+  --control-accent: #586467;
+  --font-color-ot-label: #D6C6A5;
+  --popup-border: #586467;
+}
+
 
 .verse-label, .verse-label-ot {
   padding: 0;
@@ -46,6 +98,7 @@
 
 body { 
   font-family: var(--font-family);
+  color: var(--control-text);
   margin: 1rem;
   background-color: var(--lightest-tan); /* light off-white */
   margin-bottom: 28px;
@@ -161,42 +214,41 @@ body {
 
 #translationAbbrev {
   font-weight: bold;
-  background-color: var(--dark-tan);
 }
 
 .grk { 
   font-size: var(--font-size-greek);
-  color: rgb(124, 0, 0); 
+  color: var(--font-color-greek); 
   cursor: pointer;
 }
 
 .eng { 
   font-size: var(--font-size-english);
-  color: rgb(0, 75, 0); 
+  color: var(--font-color-eng); 
   cursor: pointer;
 }
 
 .BSB { 
   font-size: var(--font-size-english);
-  color: rgb(0, 0, 220); 
+  color: var(--font-color-bsb);
   cursor: pointer;
 }
 
 .MSB { 
   font-size: var(--font-size-english);
-  color: rgb(180, 0, 0); 
+  color: var(--font-color-msb);
   cursor: pointer;
 }
 
 .compEng { 
   font-size: var(--font-size-english);
-  color: #1b0e07;
+  color: var(--font-color-comparison);
   cursor: pointer;
 }
 
 .compEngR { 
   font-size: var(--font-size-english);
-  color: #1b0e07;
+  color: var(--font-color-comparison);
   cursor: pointer;
   margin-right: var(--word-padding-neg);
   white-space: nowrap;
@@ -204,7 +256,7 @@ body {
 
 .compEngL { 
   font-size: var(--font-size-english);
-  color: #1b0e07;
+  color: var(--font-color-comparison);
   cursor: pointer;
   margin-left: var(--word-padding-neg);
   white-space: nowrap;
@@ -220,7 +272,7 @@ body {
 .formatted-chunk.subscript,
 .formatted-chunk.bracket {
   font-size: var(--font-size-reduced);
-  color: rgb(60, 70, 60);
+  color: var(--font-color-subtext);
 }
 
 .formatted-chunk.bracket {
@@ -235,13 +287,13 @@ body {
 
 .pcode {
   font-size: var(--font-size-reduced);
-  color: var(--brown);
+  color: var(--font-color-pcode);
   cursor: pointer;
 }
 
 .roots {
   font-size: var(--font-size-reduced);
-  color: rgb(160, 0, 0);
+  color: var(--font-color-roots);
   cursor: pointer;
 }
 
@@ -284,7 +336,7 @@ body {
 }
 
 .verse-label-ot {
-  color: rgb(75, 75, 0)
+  color: var(--font-color-ot-label);
 }
 
 select {
@@ -296,7 +348,7 @@ select {
   display: none;
   position: absolute;
   background: var(--lightest-tan);
-  border: 1px solid #666;
+  border: 1px solid var(--popup-border);
   padding: 8px;
   border-radius: 6px;
   box-shadow: 2px 2px 8px rgba(0,0,0,0.25);
@@ -431,15 +483,15 @@ select {
 }
 
 .word-list-grid .english {
-  color: rgb(0, 75, 0);
+  color: var(--font-color-eng);
 }
 
 .word-list-grid .englishAlt {
-  color: #1b0e07;
+  color: var(--font-color-comparison);
 }
 
 .word-list-grid .greek {
-  color: rgb(124, 0, 0);
+  color: var(--font-color-greek)
 }
 
 .col.reference {
@@ -506,9 +558,9 @@ label:has(input[type="checkbox"]) {
 
 button, .panelToggle {
   cursor: pointer;
-  background-color: #eae4d4;   /* normal */
-  color: #000000;              /* earthy text color */
-  border: 1px solid #d0c6b4;   /* subtle border */
+  background-color: var(--control-bg);   /* normal */
+  color: var(--control-text);              /* earthy text color */
+  border: 1px solid var(--control-border);   /* subtle border */
   border-radius: 3px;
   transition: background-color 0.2s ease;
   font-family: var(--font-family);
@@ -526,7 +578,7 @@ button, .panelToggle {
 }
 
 button:hover, .panelToggle:hover {
-  background-color: #ddd6c4;   /* darker on hover */
+  background-color: var(--control-hover);   /* darker on hover */
 }
 
 button:disabled {
@@ -565,7 +617,7 @@ select {
   top: 2.5rem;  /* adjust to move it down */
   left: 1rem;  /* adjust to move it to the right */
   background: var(--lightest-tan);
-  border: 1px solid #ccc;
+  border: 1px solid var(--popup-border);
   padding: 4px;
   z-index: 100;
   box-shadow: 0 2px 8px rgba(0,0,0,0.2);
@@ -578,14 +630,14 @@ select {
 
 .search-separator {
   border: none;
-  border-top: 1px solid black;
+  border-top: 1px solid var(--control-text);
   width: 100%;
   margin-top: 0;
 }
 
 .popup.help-popup {
   background: var(--lightest-tan);
-  border: 1px solid black;
+  border: 1px solid var(--popup-border);
   padding: 15px;
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   z-index: 1000;
@@ -658,7 +710,7 @@ select {
 }
 
 .term-row button:hover {
-  background: #ddd6c4;
+  background: var(--control-hover);
 }
 
 .modal-actions {
@@ -672,7 +724,7 @@ select {
 .ref-display { padding: 4px 8px; }
 .ref-popup {
   background: var(--lightest-tan);
-  border: 1px solid #ccc;
+  border: 1px solid var(--control-border);
   grid-template-columns: 1fr 1fr 1fr;
   height: 300px;
   padding: 0;
@@ -786,7 +838,7 @@ select {
 }
 
 .panel {
-  border: 1px solid #aaa;
+  border: 1px solid var(--control-border);
   padding: 2px;
   flex-grow:1;
   flex-basis:0;
@@ -873,7 +925,7 @@ select {
 #bookFilter {
   max-height: 180px;
   overflow-y: auto;
-  border: 1px solid #ccc;
+  border: 1px solid var(--control-border);
   padding: 6px;
   margin-top: 4px;
 }
@@ -888,9 +940,19 @@ select {
 }
 
 input[type="checkbox"] {
-  accent-color: #885334;
+  accent-color: var(--control-accent);
 }
 
 input[type="range"] {
-  accent-color: #885334;
+  accent-color: var(--control-accent);
+}
+
+#data_last_updated,
+#tool_last_updated {
+  color: var(--font-color-greek);
+}
+
+#alpha {
+  display: none;
+  color: var(--font-color-alert);
 }
