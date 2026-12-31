@@ -512,6 +512,7 @@ async function loadSelectedExtraBook() {
 
   try {
     await loadExtraBook(book.filename, book.name, book.abbreviation);
+    selectBook("Start", bookNames.length - 1);
   } catch (error) {
     console.error(error);
     alert(`Failed to load ${book.name}: ${error.message}`);
