@@ -124,6 +124,8 @@ function togglePopup(id) {
     return;
   }
 
+  if (popup.classList.contains('ref-popup')) pickerSaved.length = 0; // The first selection gets its own history entry.
+
   // Show popup first (block or grid)
   const displayType = popup.classList.contains('ref-popup') ? 'grid' : 'block';
   popup.style.display = displayType;
@@ -621,6 +623,9 @@ function statesEqual(a, b) {
   return true;
 }
 
+let pickingRef = false;    // True while the selection of an open ref picker is rendered.
+const pickerSaved = [];    // One per panel, true if the current state was saved by the open ref picker. Its next selection overwrites that state.
+
 let lastEmpty = [false, false, false]; // If we are on a failed search, use a temporary state that will be dumped or overwritten.
 
 function saveState(empty = false) {
@@ -714,12 +719,16 @@ function saveState(empty = false) {
     return;
   }
 
+  // Keep only the last selection of an open ref picker
+  const overwrite = pickingRef && pickerSaved[panelID];
+  pickerSaved[panelID] = pickingRef;
+
   // Remove “future” states if not at the end
   if (index < stack.length - 1) {
     stack.splice(index + 1);
   }
 
-  if (!lastEmpty[panelID] && !override) {
+  if (!lastEmpty[panelID] && !override && !overwrite) {
     // Push new state
     stack.push(state);
     index++;
@@ -1322,10 +1331,12 @@ function selectVerse(prefix, i, close = true) {
 
   verseSel.value = i;
   elements["verse" + prefix].dispatchEvent(new Event("change", { bubbles: true }));
+  pickingRef = window.getComputedStyle(document.getElementById("ref" + prefix + "Popup")).display !== "none";
   if (close) {
     togglePopup("ref" + prefix + "Popup");
   }
   render();
+  pickingRef = false;
 }
 
 function buildBookList(prefix) {
